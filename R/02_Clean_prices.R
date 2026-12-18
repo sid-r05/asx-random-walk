@@ -30,7 +30,19 @@ prices <- prices%>%
   mutate(date = if_else(in_dst, date + 1, date))%>%
   filter(date >= START_DATE & date <= END_DATE)
 
+run_length <- function(x) {
+  r <- rle(x)
+  rep(r$lengths, r$lengths)
+}
 
+quality_check <- prices %>%
+  arrange(symbol, date)%>%
+  group_by(symbol) %>%
+  summarise(n_rows = n(),
+            n_na = sum(is.na(close)),
+            n_dup = sum(duplicated(date)),
+            n_nonpos = sum(close <= 0, na.rm = TRUE),
+            n_stale = sum(run_length(close) >= 3))
 #Checks
 
 # prices%>%
