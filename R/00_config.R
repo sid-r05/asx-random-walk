@@ -16,3 +16,7 @@ ASSETS <- tribble(
   "GC=F", "Gold futures (USD/oz)", "Commodity",
   "BTC-USD", "Bitcoin vs US Dollar", "Cryptocurrency"
 )
+
+ASSETS$tz <- case_when(ASSETS$class == "ASX Stock" ~ "Australia/Sydney",
+                       ASSETS$class == "Index" ~ "Australia/Sydney",
+                       ASSETS$class == "Currency" ~ "Europe/London")
