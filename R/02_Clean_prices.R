@@ -24,7 +24,6 @@ prices <- prices %>%
                             tz == "Europe/London" ~ dst_lon,
                             is.na(tz) ~ FALSE))
 
-
 #New dates
 prices <- prices%>%
   mutate(date = if_else(in_dst, date + 1, date))%>%
@@ -52,6 +51,8 @@ quality_check <- prices %>%
 
 write_csv(prices, "data/processed/clean_prices.csv")
 write_csv(quality_check, "output/tables/prices_quality_check.csv")
+
+
 #Checks
 
 # prices%>%
