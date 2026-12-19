@@ -35,6 +35,12 @@ run_length <- function(x) {
   rep(r$lengths, r$lengths)
 }
 
+#tidying up by dropping rows when markets weren't operational.
+#Including 2 rows of CSL when trading was halted owing to a takeover.
+prices <- prices%>%
+  arrange(symbol, date)%>%
+  filter(!is.na(close), !(class == "ASX Stock" & volume == 0))
+
 quality_check <- prices %>%
   arrange(symbol, date)%>%
   group_by(symbol) %>%
@@ -43,6 +49,9 @@ quality_check <- prices %>%
             n_dup = sum(duplicated(date)),
             n_nonpos = sum(close <= 0, na.rm = TRUE),
             n_stale = sum(run_length(close) >= 3))
+
+write_csv(prices, "data/processed/clean_prices.csv")
+write_csv(quality_check, "output/tables/prices_quality_check.csv")
 #Checks
 
 # prices%>%
@@ -66,3 +75,8 @@ quality_check <- prices %>%
 # Close to 5000 - covid crash
 # prices%>%
 #   filter(symbol == "^AXJO", date == as.Date("2020-03-16"))
+
+# prices %>%
+#   arrange(symbol, date)%>%
+#   group_by(symbol)%>%
+#   filter(is.na(close))
