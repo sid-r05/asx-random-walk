@@ -22,9 +22,6 @@ prices%>%
             ex_kurt = mean(((log_ret - mean_ret)/sd_ret)^4) - 3,
             min = min(log_ret),
             max = max(log_ret)) -> ret_summary
-prices%>%
-  filter(symbol == "CSL.AX")%>%
-  slice_min(log_ret)%>%
-  select(symbol, date, log_ret)
 
+write_csv(ret_summary, "output/tables/returns_summary_stats.csv")
 
