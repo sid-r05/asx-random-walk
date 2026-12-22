@@ -14,4 +14,7 @@ axjo <- returns %>%
 #   ggplot(aes(x=date, y=log_close)) + geom_line()+theme_bw()+labs(title = "AXJO log_close_price vs date")
 
 
-adf <- ur.df(axjo$log_close, type = "trend" , lags =  , selectlags = "AIC")
+adf <- ur.df(axjo$log_close, type = "trend" , lags = 26 , selectlags = "AIC")
+kpss <- ur.kpss(axjo$log_close, type = "tau", lags = "long")
+summary(adf)
+summary(kpss)
