@@ -9,6 +9,8 @@ prices <- read_csv("data/processed/clean_prices.csv")%>%
 count_NA <- count(filter(prices, is.na(prices$log_ret)), symbol)
 if(any(count_NA$n != 1) || nrow(count_NA) != 10) stop("Error: More than 1 NA found or symbol is missing. Check data. No.of NA = ", paste(sum(count_NA$n)))
 
+returns <- prices%>%
+  select(symbol, class, date, close, log_close, log_ret)
 
 #summary statistics
 prices%>%
@@ -24,4 +26,5 @@ prices%>%
             max = max(log_ret)) -> ret_summary
 
 write_csv(ret_summary, "output/tables/returns_summary_stats.csv")
+write_csv(prices, "data/processed/log")
 
