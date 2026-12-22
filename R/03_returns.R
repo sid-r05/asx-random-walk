@@ -26,5 +26,5 @@ prices%>%
             max = max(log_ret)) -> ret_summary
 
 write_csv(ret_summary, "output/tables/returns_summary_stats.csv")
-write_csv(prices, "data/processed/log")
+write_csv(returns, "data/processed/returns.csv")
 
