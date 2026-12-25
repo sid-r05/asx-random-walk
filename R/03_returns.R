@@ -28,3 +28,5 @@ prices%>%
 write_csv(ret_summary, "output/tables/returns_summary_stats.csv")
 write_csv(returns, "data/processed/returns.csv")
 
+sum <-read_csv("output/tables/returns_summary_stats.csv")
+
